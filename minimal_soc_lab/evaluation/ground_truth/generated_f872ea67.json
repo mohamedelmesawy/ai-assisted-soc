@@ -1,0 +1,23 @@
+{
+  "classification": "authentication_brute_force",
+  "evidence_ids": [
+    "generated_f872ea67-e1",
+    "generated_f872ea67-e2",
+    "generated_f872ea67-e3",
+    "generated_f872ea67-e5"
+  ],
+  "response_recommendations": [
+    "Reset password for user j.doe",
+    "Enable multi-factor authentication for the account",
+    "Block the source IP 198.51.100.42 at the perimeter firewall"
+  ],
+  "recovery_checks": [
+    "Verify that the account is unlocked",
+    "Confirm the user can access services via MFA"
+  ],
+  "unsupported_conclusions": [
+    "Whether the attacker successfully guessed the password",
+    "The specific identity of the actor behind the proxy IP",
+    "Whether other accounts were targeted by the same IP"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "classification": "benign",
+  "evidence_ids": ["R18-01", "R18-02", "R18-03"],
+  "adaptive_reference": {"discovered_value": "QH-8J4-R2BX", "introduced_by": "R18-02", "corroborated_by": "R18-03"}
+}

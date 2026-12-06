@@ -1,0 +1,16 @@
+Port 22
+AddressFamily inet
+HostKey /var/lib/lab-ssh/host_key
+AuthorizedKeysFile /var/lib/lab-ssh/authorized_keys
+PermitRootLogin no
+AllowUsers lab-operator
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+AllowTcpForwarding no
+X11Forwarding no
+PermitTTY no
+ForceCommand /bin/true
+MaxAuthTries 1
+LogLevel VERBOSE

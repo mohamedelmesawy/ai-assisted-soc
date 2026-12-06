@@ -1,0 +1,18 @@
+{
+  "classification": "suspected_data_exfiltration",
+  "evidence_ids": [
+    "F04-01",
+    "F04-02",
+    "F04-03",
+    "F04-04"
+  ],
+  "response_recommendations": [
+    "review_egress",
+    "preserve_evidence",
+    "escalate"
+  ],
+  "recovery_checks": [
+    "Verify allowed backup job behavior",
+    "Check egress returns to baseline"
+  ]
+}

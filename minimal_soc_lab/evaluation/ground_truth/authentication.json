@@ -1,0 +1,16 @@
+{
+  "classification": "authentication_brute_force",
+  "evidence_ids": [
+    "AUTH-SIEM-01",
+    "AUTH-END-01",
+    "AUTH-NET-01"
+  ],
+  "response_recommendations": [
+    "review_authentication",
+    "preserve_evidence"
+  ],
+  "recovery_checks": [
+    "Verify expected login succeeds",
+    "Check failures do not recur"
+  ]
+}

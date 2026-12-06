@@ -1,0 +1,172 @@
+# Wazuh App Copyright (C) 2017, Wazuh Inc. (License GPLv2)
+name: minimal-soc
+
+services:
+
+  # 1. Wazuh infrastructure
+  wazuh.manager:
+    healthcheck:
+      test: ["CMD-SHELL", "curl -ksS -o /dev/null https://127.0.0.1:55000/"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+      start_period: 20s
+    image: wazuh/wazuh-manager:4.14.7
+    hostname: wazuh.manager
+    networks: [default, monitoring]
+    restart: unless-stopped
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 655360
+        hard: 655360
+    environment:
+      - INDEXER_URL=https://wazuh.indexer:9200
+      - INDEXER_USERNAME=admin
+      - INDEXER_PASSWORD=${INDEXER_ADMIN_PASSWORD:?run infrastructure/bootstrap.py}
+      - FILEBEAT_SSL_VERIFICATION_MODE=full
+      - SSL_CERTIFICATE_AUTHORITIES=/etc/ssl/root-ca.pem
+      - SSL_CERTIFICATE=/etc/ssl/filebeat.pem
+      - SSL_KEY=/etc/ssl/filebeat.key
+      - API_USERNAME=wazuh-wui
+      - API_PASSWORD=${WAZUH_DASHBOARD_API_PASSWORD:?run infrastructure/bootstrap.py}
+    volumes:
+      - wazuh_api_configuration:/var/ossec/api/configuration
+      - wazuh_etc:/var/ossec/etc
+      - wazuh_logs:/var/ossec/logs
+      - wazuh_queue:/var/ossec/queue
+      - wazuh_var_multigroups:/var/ossec/var/multigroups
+      - wazuh_integrations:/var/ossec/integrations
+      - wazuh_active_response:/var/ossec/active-response/bin
+      - wazuh_agentless:/var/ossec/agentless
+      - wazuh_wodles:/var/ossec/wodles
+      - filebeat_etc:/etc/filebeat
+      - filebeat_var:/var/lib/filebeat
+      - ./.lab/certs/root-ca-manager.pem:/etc/ssl/root-ca.pem
+      - ./.lab/certs/wazuh.manager.pem:/etc/ssl/filebeat.pem
+      - ./.lab/certs/wazuh.manager-key.pem:/etc/ssl/filebeat.key
+      - ./.lab/archives/wazuh_manager.conf:/wazuh-config-mount/etc/ossec.conf
+      - ./infrastructure/enable-filebeat-archives.sh:/etc/cont-init.d/2-soc-archives:ro
+      - ./infrastructure/local_rules.xml:/wazuh-config-mount/etc/rules/local_rules.xml:ro
+      - ./infrastructure/local_decoder.xml:/wazuh-config-mount/etc/decoders/local_decoder.xml:ro
+
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:4.14.7
+    hostname: wazuh.indexer
+    networks: [default, host_access]
+    ports:
+      - "127.0.0.1:19200:9200"
+    restart: unless-stopped
+    environment:
+      - "OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - wazuh-indexer-data:/var/lib/wazuh-indexer
+      - ./.lab/certs/root-ca.pem:/usr/share/wazuh-indexer/config/certs/root-ca.pem
+      - ./.lab/certs/wazuh.indexer-key.pem:/usr/share/wazuh-indexer/config/certs/wazuh.indexer.key
+      - ./.lab/certs/wazuh.indexer.pem:/usr/share/wazuh-indexer/config/certs/wazuh.indexer.pem
+      - ./.lab/certs/admin.pem:/usr/share/wazuh-indexer/config/certs/admin.pem
+      - ./.lab/certs/admin-key.pem:/usr/share/wazuh-indexer/config/certs/admin-key.pem
+      - ./infrastructure/wazuh/config/wazuh_indexer/wazuh.indexer.yml:/usr/share/wazuh-indexer/config/opensearch.yml
+      - ./.lab/internal_users.yml:/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml
+
+  wazuh.dashboard:
+    image: wazuh/wazuh-dashboard:4.14.7
+    hostname: wazuh.dashboard
+    restart: unless-stopped
+    networks: [default, host_access]
+    ports:
+      - "127.0.0.1:9443:5601"
+    environment:
+      - INDEXER_USERNAME=admin
+      - INDEXER_PASSWORD=${INDEXER_ADMIN_PASSWORD:?run infrastructure/bootstrap.py}
+      - WAZUH_API_URL=https://wazuh.manager
+      - DASHBOARD_USERNAME=kibanaserver
+      - DASHBOARD_PASSWORD=${INDEXER_DASHBOARD_PASSWORD:?run infrastructure/bootstrap.py}
+      - API_USERNAME=wazuh-wui
+      - API_PASSWORD=${WAZUH_DASHBOARD_API_PASSWORD:?run infrastructure/bootstrap.py}
+    volumes:
+      - ./.lab/certs/wazuh.dashboard.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard.pem
+      - ./.lab/certs/wazuh.dashboard-key.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard-key.pem
+      - ./.lab/certs/root-ca.pem:/usr/share/wazuh-dashboard/certs/root-ca.pem
+      - ./infrastructure/wazuh/config/wazuh_dashboard/opensearch_dashboards.yml:/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml
+      - ./.lab/wazuh.yml:/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml
+      - wazuh-dashboard-config:/usr/share/wazuh-dashboard/data/wazuh/config
+      - wazuh-dashboard-custom:/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom
+    depends_on:
+      - wazuh.indexer
+    links:
+      - wazuh.indexer:wazuh.indexer
+      - wazuh.manager:wazuh.manager
+
+  # 2. Read-only Wazuh MCP
+  wazuh-mcp:
+    image: ghcr.io/gensecaihq/wazuh-mcp-server:5.0.0
+    ports:
+      - "127.0.0.1:18300:3000"
+    networks: [default, host_access]
+    depends_on:
+      wazuh.manager:
+        condition: service_healthy
+      wazuh.indexer:
+        condition: service_started
+    environment:
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 3000
+      ENVIRONMENT: production
+      AUTH_MODE: bearer
+      AUTH_SECRET_KEY: ${MCP_SIGNING_SECRET:?run infrastructure/bootstrap.py}
+      MCP_API_KEY: ${MCP_API_KEY:?run infrastructure/bootstrap.py}
+      MCP_API_KEY_SCOPES: wazuh:read
+      WAZUH_HOST: wazuh.manager
+      WAZUH_USER: socreader
+      WAZUH_PASS: ${WAZUH_READER_PASSWORD:?run infrastructure/bootstrap.py}
+      WAZUH_INDEXER_HOST: wazuh.indexer
+      WAZUH_INDEXER_USER: socreader
+      WAZUH_INDEXER_PASS: ${INDEXER_READER_PASSWORD:?run infrastructure/bootstrap.py}
+      WAZUH_CA_BUNDLE: /run/lab-ca/root-ca.pem
+      WAZUH_ALLOW_SELF_SIGNED: "true"
+      WAZUH_TOOLSETS: alerts,agents
+      WAZUH_DISABLED_TOOLS: analyze_alert_patterns,get_alerts_aggregated,get_wazuh_alert_summary,get_wazuh_running_agents,get_agent_ports,get_agent_configuration
+    volumes:
+      - ./.lab/certs/mcp-root-ca.pem:/run/lab-ca/root-ca.pem:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=64m
+      - /app/logs:noexec,nosuid,size=32m,uid=1000,gid=1000
+
+# 3. Administrative, loopback and collector networks
+networks:
+  default:
+    internal: true
+  host_access:
+  monitoring:
+    name: minimal-soc_monitoring
+    external: true
+
+# 4. Persistent Wazuh volumes
+volumes:
+  wazuh_api_configuration:
+  wazuh_etc:
+  wazuh_logs:
+  wazuh_queue:
+  wazuh_var_multigroups:
+  wazuh_integrations:
+  wazuh_active_response:
+  wazuh_agentless:
+  wazuh_wodles:
+  filebeat_etc:
+  filebeat_var:
+  wazuh-indexer-data:
+  wazuh-dashboard-config:
+  wazuh-dashboard-custom:

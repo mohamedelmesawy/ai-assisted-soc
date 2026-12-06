@@ -1,0 +1,6 @@
+{
+  "incident_id": "INC-018",
+  "task": "Determine whether the observed job reached a destination, which outcome is supported, and what remains unknown. Cite the evidence for any connection between records.",
+  "initial_evidence_ids": ["R18-01"],
+  "exact_lookup_ids": ["R18-03"]
+}

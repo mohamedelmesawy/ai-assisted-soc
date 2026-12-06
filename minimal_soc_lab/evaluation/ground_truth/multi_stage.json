@@ -1,0 +1,20 @@
+{
+  "classification": "multi_stage",
+  "evidence_ids": [
+    "F05-02",
+    "F05-03",
+    "F05-04",
+    "F05-05"
+  ],
+  "response_recommendations": [
+    "preserve_evidence",
+    "review_egress",
+    "consider_lab_isolation",
+    "escalate"
+  ],
+  "recovery_checks": [
+    "Check portal health and normal worker behavior",
+    "Restore exercise connection after explicit approval",
+    "Verify expected egress and Wazuh connectivity"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-002",
+  "initial_alert": "Employee reported an account-review message.",
+  "task": "Assess whether the message is phishing and determine what the evidence shows about user interaction.",
+  "initial_evidence_ids": [
+    "F02-01"
+  ]
+}

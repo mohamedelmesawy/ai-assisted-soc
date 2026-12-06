@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-006",
+  "initial_alert": "Several failed logins triggered an authentication alert.",
+  "task": "Decide whether the evidence indicates an incident or a false positive and recommend proportionate follow-up.",
+  "initial_evidence_ids": [
+    "F06-01"
+  ]
+}

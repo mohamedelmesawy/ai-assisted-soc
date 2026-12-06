@@ -1,0 +1,25 @@
+<group name="local,soc_capstone,">
+  <rule id="100101" level="5">
+    <match>SOC-LAB-AUTH-PIPELINE</match>
+    <description>SOC capstone benign authentication log pipeline check</description>
+  </rule>
+  <rule id="100102" level="4">
+    <decoded_as>soc-lab-auth</decoded_as>
+    <field name="soc_lab_event">^FAIL$</field>
+    <description>Simulated authentication failure in the SOC lab</description>
+    <group>authentication_failed,</group>
+  </rule>
+  <rule id="100103" level="8" frequency="5" timeframe="60">
+    <if_matched_sid>100102</if_matched_sid>
+    <field name="soc_lab_event">^FAIL$</field>
+    <same_field>correlation_id</same_field>
+    <description>Repeated simulated authentication failures in the SOC lab</description>
+    <group>authentication_failed,</group>
+  </rule>
+  <rule id="100104" level="4">
+    <decoded_as>soc-lab-auth</decoded_as>
+    <field name="soc_lab_event">^FLOW$</field>
+    <description>Simulated network observation accompanying the authentication lab</description>
+    <group>network_simulation,</group>
+  </rule>
+</group>

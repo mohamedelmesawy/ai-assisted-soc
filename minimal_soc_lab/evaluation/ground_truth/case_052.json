@@ -1,0 +1,14 @@
+{
+  "classification": "benign",
+  "evidence_ids": [
+    "R52-01",
+    "R52-03",
+    "R52-04"
+  ],
+  "adaptive_reference": {
+    "introduced_by": "R52-03",
+    "discovered_value": "NB-7R3-P6CD",
+    "corroborated_by": "R52-04"
+  },
+  "review": "The correlated request aborted before any commit. The successful observation belongs to a different transaction."
+}

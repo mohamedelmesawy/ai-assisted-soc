@@ -1,0 +1,5 @@
+<decoder name="soc-lab-auth">
+  <program_name type="pcre2">^soc-capstone$</program_name>
+  <regex type="pcre2">^SOC-LAB-AUTH-(FAIL|FLOW)\s+marker=([0-9a-f]{12})</regex>
+  <order>soc_lab_event,correlation_id</order>
+</decoder>

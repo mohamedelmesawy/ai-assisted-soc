@@ -1,0 +1,69 @@
+name: minimal-soc-targets
+
+services:
+  # 1. Endpoint telemetry
+  linux-endpoint:
+    image: wazuh/wazuh-agent:4.14.7
+    hostname: linux-endpoint
+    environment:
+      WAZUH_MANAGER_SERVER: wazuh.manager
+      WAZUH_AGENT_NAME: linux-endpoint
+    networks: [monitoring, exercise]
+    volumes:
+      - ./.lab/target-agent.conf:/wazuh-config-mount/etc/ossec.conf:ro
+      - endpoint_identity:/var/ossec/etc
+      - ./.lab/endpoint:/var/log/soc-lab
+      - nginx_logs:/var/log/lab-nginx:ro
+      - ssh_logs:/var/log/target-ssh:ro
+
+  # 4. Loopback HTTP
+  web:
+    image: nginx:1.28.0-alpine
+    depends_on: [juice-shop]
+    ports:
+      - "127.0.0.1:18088:80"
+    networks: [exercise, host_access]
+    volumes:
+      - ./infrastructure/nginx.juice.conf:/etc/nginx/conf.d/default.conf:ro
+      - nginx_logs:/var/log/lab-nginx
+
+  # 5. Internal exercise targets
+  juice-shop:
+    image: bkimminich/juice-shop:v20.5.0
+    networks: [exercise]
+    security_opt: ["no-new-privileges:true"]
+
+  ssh-target:
+    build: ./infrastructure/ssh_target
+    image: minimal-soc-ssh-target
+    hostname: lab-ssh-target
+    environment:
+      LAB_SSH_PASSWORD_EXERCISE: ${LAB_SSH_PASSWORD_EXERCISE:-0}
+    networks: [exercise]
+    volumes:
+      - ./infrastructure/ssh_target/sshd_config:/etc/ssh/sshd_config:ro
+      - ssh_state:/var/lib/lab-ssh
+      - ssh_logs:/var/log/target-ssh
+
+networks:
+  monitoring:
+    name: minimal-soc_monitoring
+    external: true
+  exercise:
+    name: minimal-soc_exercise
+    external: true
+  host_access:
+
+volumes:
+  endpoint_identity:
+    name: minimal-soc_endpoint_identity
+    external: true
+  nginx_logs:
+    name: minimal-soc_nginx_logs
+    external: true
+  ssh_state:
+    name: minimal-soc_ssh_state
+    external: true
+  ssh_logs:
+    name: minimal-soc_ssh_logs
+    external: true

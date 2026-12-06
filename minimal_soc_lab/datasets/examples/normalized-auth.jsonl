@@ -1,0 +1,2 @@
+{"id":"EVT-000001","dataset":"case_example","provenance":"normalized_lab_example","timestamp":"2026-01-01T12:00:01Z","host":"workstation.example.invalid","kind":"process_create","process_id":100,"executable":"session-check"}
+{"id":"EVT-000002","dataset":"case_example","provenance":"normalized_lab_example","timestamp":"2026-01-01T12:00:02Z","host":"workstation.example.invalid","kind":"logon","username":"training-user"}

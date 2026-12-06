@@ -1,0 +1,28 @@
+{
+  "model_": "ollama_chat/gemma4:31b",
+  "model": "ollama_chat/qwen4:latest",
+  "ollama_url": "http://127.0.0.1:11434",
+  "temperature": 0,
+  "context_tokens": 16000,
+  "output_tokens": 5000,
+  "openai_compatible": {
+    "sovereigneg": {
+      "api_key_env": "SOVEREIGNEG_API_KEY",
+      "api_base_env": "SOVEREIGNEG_BASE_URL",
+      "egp_per_million": {
+        "glm-5.3": [33.75, 150.00],
+        "glm-5.2": [33.75, 108.00],
+        "glm-5.3-flash": [5.40, 18.00],
+        "deepseek-v4-flash": [5.40, 10.80],
+        "gpt-oss-120b": [2.22, 10.20]
+      }
+    }
+  },
+  "ollama_reasoning": {
+    "gpt-oss": "low",
+    "glm-4.7-flash": "none",
+    "qwen3": "none",
+    "gemma4": "none",
+    "qwen4:latest": "high"
+  }
+}

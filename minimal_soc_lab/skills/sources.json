@@ -1,0 +1,10 @@
+{
+  "investigation": "3.0",
+  "telemetry": "3.0",
+  "orchestration": "3.1",
+  "siem": "3.1",
+  "endpoint": "3.0",
+  "network": "3.0",
+  "intelligence": "3.0",
+  "reporting": "3.0"
+}

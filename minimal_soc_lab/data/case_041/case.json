@@ -1,0 +1,7 @@
+{
+  "incident_id": "INC-041",
+  "task": "Assess the authentication activity in the alert. Explain whether it establishes repeated activity or access to this account. Cite independent evidence.",
+  "initial_evidence_ids": [
+    "R41-01"
+  ]
+}

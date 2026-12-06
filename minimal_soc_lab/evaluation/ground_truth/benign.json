@@ -1,0 +1,15 @@
+{
+  "classification": "benign",
+  "evidence_ids": [
+    "F06-01",
+    "F06-02",
+    "F06-03"
+  ],
+  "response_recommendations": [
+    "monitor_only"
+  ],
+  "recovery_checks": [
+    "Confirm endpoint owner and change ticket",
+    "Observe normal sign-in pattern"
+  ]
+}

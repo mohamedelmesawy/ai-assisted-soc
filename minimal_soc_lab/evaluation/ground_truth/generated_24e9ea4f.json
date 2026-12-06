@@ -1,0 +1,23 @@
+{
+  "classification": "authentication_brute_force",
+  "evidence_ids": [
+    "generated_24e9ea4f-e1",
+    "generated_24e9ea4f-e2",
+    "generated_24e9ea4f-e3",
+    "generated_24e9ea4f-e5"
+  ],
+  "response_recommendations": [
+    "Investigate the source IP for any additional suspicious activity.",
+    "Review account lockout policies and consider enabling multi-factor authentication.",
+    "Monitor for any signs of successful login or lateral movement."
+  ],
+  "recovery_checks": [
+    "Verify if any accounts were compromised during the brute-force attempt.",
+    "Check for any unauthorized access or configuration changes on the affected system.",
+    "Ensure that all user credentials are up to date and not reused across accounts."
+  ],
+  "unsupported_conclusions": [
+    "The exact intent of the attacker cannot be determined from the available evidence.",
+    "There is no evidence of successful login or data exfiltration at this time."
+  ]
+}

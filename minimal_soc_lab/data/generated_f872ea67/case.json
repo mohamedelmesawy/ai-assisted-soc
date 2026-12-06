@@ -1,0 +1,8 @@
+{
+  "incident_id": "generated_f872ea67",
+  "initial_alert": "Multiple failed login attempts detected for user 'j.doe' from an unusual source IP.",
+  "task": "Assess this alert, corroborate relevant findings, and identify what remains unknown.",
+  "initial_evidence_ids": [
+    "generated_f872ea67-e1"
+  ]
+}

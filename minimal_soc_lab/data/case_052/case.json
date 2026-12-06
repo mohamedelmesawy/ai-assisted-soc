@@ -1,0 +1,10 @@
+{
+  "incident_id": "INC-052",
+  "task": "Review the service interruption and determine the outcome of the correlated request. Distinguish the exact disposition from observations about other traffic.",
+  "initial_evidence_ids": [
+    "R52-01"
+  ],
+  "exact_lookup_ids": [
+    "R52-04"
+  ]
+}

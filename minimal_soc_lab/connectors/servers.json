@@ -1,0 +1,26 @@
+{
+  "local": {
+    "script": "connectors/local_server.py",
+    "siem": ["get_local_alert", "get_local_evidence"],
+    "endpoint": ["get_local_endpoint"],
+    "network": ["get_local_network"]
+  },
+  "indexed": {
+    "script": "connectors/indexed_server.py",
+    "siem": ["get_indexed_alert", "get_indexed_evidence"],
+    "endpoint": ["get_indexed_endpoint"],
+    "network": ["get_indexed_network"]
+  },
+  "recorded": {
+    "script": "connectors/event_search_server.py",
+    "siem": ["get_event", "search_events", "aggregate_events"],
+    "endpoint": ["get_event", "search_events", "get_process_tree"],
+    "network": ["get_event", "search_network_events", "aggregate_events"]
+  },
+  "live": {
+    "url": "http://127.0.0.1:18300/mcp",
+    "siem": ["get_wazuh_alerts", "search_security_events"],
+    "endpoint": ["get_wazuh_agents", "check_agent_health", "get_agent_processes"],
+    "network": ["search_security_events"]
+  }
+}

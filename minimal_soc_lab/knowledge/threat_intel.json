@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "indicators": [
+    {"type": "ip", "value": "192.0.2.37", "reputation": "suspicious", "tags": ["lab-indicator"],
+     "description": "Manually authored training indicator for the reserved example network.", "source": "local_lab"},
+    {"type": "domain", "value": "training.example.invalid", "reputation": "unknown", "tags": ["lab-indicator"],
+     "description": "Reserved practice domain. No reputation assessment is available.", "source": "local_lab"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "incident_id": "INC-001",
+  "initial_alert": "Wazuh replay flagged a burst of failed Linux authentication requests on linux-endpoint.",
+  "task": "Classify the login activity, assess whether authentication succeeded, and recommend response and recovery checks.",
+  "initial_evidence_ids": ["AUTH-SIEM-01"]
+}

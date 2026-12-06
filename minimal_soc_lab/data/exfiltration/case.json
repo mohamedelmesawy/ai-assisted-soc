@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-004",
+  "initial_alert": "Outbound byte volume exceeded the lab baseline.",
+  "task": "Assess whether a transfer is suspected, whether its contents can be confirmed, and what to validate.",
+  "initial_evidence_ids": [
+    "F04-01"
+  ]
+}

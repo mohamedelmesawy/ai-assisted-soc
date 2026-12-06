@@ -1,0 +1,18 @@
+name: minimal-soc-attackbox
+
+services:
+  attackbox:
+    build: ./infrastructure/attackbox
+    image: minimal-soc-lab-client
+    command: ["sleep", "infinity"]
+    user: "65534:65534"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [exercise]
+
+networks:
+  exercise:
+    name: minimal-soc_exercise
+    external: true

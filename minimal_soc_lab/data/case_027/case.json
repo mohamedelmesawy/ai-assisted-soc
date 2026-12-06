@@ -1,0 +1,6 @@
+{
+  "incident_id": "INC-027",
+  "task": "Assess what happened to the monitored operation. Separate the initial observation from the disposition and cite any independently retrieved disposition.",
+  "initial_evidence_ids": ["R27-01"],
+  "exact_lookup_ids": ["R27-03"]
+}

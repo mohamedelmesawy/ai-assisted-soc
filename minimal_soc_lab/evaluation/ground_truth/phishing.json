@@ -1,0 +1,16 @@
+{
+  "classification": "phishing",
+  "evidence_ids": [
+    "F02-01",
+    "F02-02",
+    "F02-03"
+  ],
+  "response_recommendations": [
+    "review_email",
+    "preserve_evidence"
+  ],
+  "recovery_checks": [
+    "Check delivery results",
+    "Verify no sign-in or credential change linked to the message"
+  ]
+}

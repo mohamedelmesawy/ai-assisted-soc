@@ -1,0 +1,32 @@
+{
+  "classification": "suspected_credential_access",
+  "evidence_ids": ["EVT-002451", "EVT-000282", "EVT-000007", "EVT-000826"],
+  "source": "OTRF SDWIN-190518202151, verified against the pinned original ZIP",
+  "questions": {
+    "Q1": {
+      "terms": [["workstation5"], ["14:32:56"]],
+      "evidence_ids": ["EVT-002451"]
+    },
+    "Q2": {
+      "terms": [["powershell.exe"], ["1648"], ["297bc33e-65d0-5f2d-8207-000000000400"]],
+      "evidence_ids": ["EVT-002451"]
+    },
+    "Q3": {
+      "terms": [["parent", "creation"], ["not recorded", "not captured", "unavailable", "not confirmed", "cannot", "no evidence", "not found", "unknown"]],
+      "evidence_ids": ["EVT-002451", "EVT-000282"]
+    },
+    "Q4": {
+      "terms": [["pgustavo"], ["10.10.10.5", "workstation5"]],
+      "evidence_ids": ["EVT-000007", "EVT-000050", "EVT-000069", "EVT-000823", "EVT-000826",
+        "EVT-001908", "EVT-002726", "EVT-003783", "EVT-003784", "EVT-003798", "EVT-003811",
+        "EVT-003834", "EVT-004114", "EVT-004154", "EVT-004169", "EVT-004183", "EVT-004199",
+        "EVT-004343", "EVT-005344", "EVT-005403", "EVT-005453", "EVT-005476", "EVT-005532",
+        "EVT-005553", "EVT-005569", "EVT-005605", "EVT-005620", "EVT-005831", "EVT-005850",
+        "EVT-005871", "EVT-005889", "EVT-005940", "EVT-005960", "EVT-005981", "EVT-005997", "EVT-006016"]
+    },
+    "Q5": {
+      "terms": [["credential"], ["lsass"], ["unconfirm", "not confirm", "cannot", "does not prove", "no evidence", "unknown", "not established"]],
+      "evidence_ids": ["EVT-002451"]
+    }
+  }
+}

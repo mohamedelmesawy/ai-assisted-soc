@@ -1,0 +1,8 @@
+google-adk==1.27.1
+litellm==1.83.7
+mcp==1.30.0
+httpx==0.28.1
+jsonschema==4.23.0
+pydantic==2.12.5
+bcrypt==4.3.0
+cryptography==50.0.2

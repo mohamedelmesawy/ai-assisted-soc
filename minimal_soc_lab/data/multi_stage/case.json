@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-005",
+  "initial_alert": "Web, endpoint and network alerts share a narrow time window.",
+  "task": "Build a timeline across the sources, assess whether the events represent a combined incident, and outline recovery checks.",
+  "initial_evidence_ids": [
+    "F05-01"
+  ]
+}
